@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+data/raw/*.zip
+# 분할 파일은 src/01_split.py 로 언제든 똑같이 다시 만든다
+data/train.csv
+data/valid.csv
+data/test.csv
