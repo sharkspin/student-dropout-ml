@@ -24,6 +24,8 @@ python3 -m pip install -r requirements.txt
 python3 src/01_split.py       # Train / Valid / Test 만들기 (data/*.csv)
 python3 src/02_preprocess.py  # 전처리 규칙과 누수 검사 출력
 python3 src/03_eda.py         # 탐색 그래프 2개 (figures/*.png)
+python3 src/04_compare.py     # 기준선 2개 + 모델 4개 → scoreboard.csv, 순위표 그래프
+python3 src/05_analysis.py    # 과적합·임계값·혼동행렬·중요도 그래프와 틀린 사례
 ```
 
 ## 나와야 하는 숫자
@@ -34,6 +36,10 @@ python3 src/03_eda.py         # 탐색 그래프 2개 (figures/*.png)
 | 탈락 비율 | 0.3214 / 0.3209 / 0.3209 |
 | 전처리 후 열 수 | 123 |
 | 파생 열 결측(Train) · 채운 값 | 115행 · 0.8571 |
+| Valid Precision@100 (로지스틱 회귀 / 사람 규칙) | 0.97 / 0.92 |
+| Valid AUC (로지스틱 회귀) | 0.904 |
+| 결정트리 Valid AUC 최고 | 깊이 5, 0.881 |
+| 상위 100명 혼동행렬 (TN, FP, FN, TP) | 598, 3, 187, 97 |
 
 ## 폴더
 
@@ -42,8 +48,9 @@ CLAUDE.md          Claude Code 가 지키는 프로젝트 규칙
 ai_log.md          요청·예상·결과 기록
 data/raw/          원본 데이터
 data/              분할 결과 (실행하면 생김)
-src/               01 분할 → 02 전처리 → 03 탐색 그래프
+src/               01 분할 → 02 전처리 → 03 탐색 그래프 → 04 모델 비교 → 05 분석
+scoreboard.csv     모델 순위표 (Valid)
 figures/           그래프
-docs/              주제 카드, 데이터 카드
+docs/              주제 카드, 데이터 카드, 최종 모델 선택 이유
 report/            보고서 초안
 ```

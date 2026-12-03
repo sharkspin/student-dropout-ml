@@ -78,7 +78,8 @@ def load_split(name: str) -> tuple[pd.DataFrame, pd.Series]:
     return df[CATEGORICAL + BINARY + NUMERIC], df[TARGET]
 
 
-def build_preprocessor() -> ColumnTransformer:
+def build_preprocessor(drop: tuple = ()) -> ColumnTransformer:
+    """drop 에 열 이름을 넣으면 그 열을 빼고 전처리기를 만든다(비교 실험용)."""
     numeric = Pipeline([
         # add_indicator=True: Train 에서 결측이 있던 열마다 '원래 비어 있었음(1/0)' 열을 하나 더 만든다.
         # 1학기 신청 과목 0명(Train 115명)의 탈락률은 38%로 평균(32%)과 비슷하고,
@@ -93,10 +94,11 @@ def build_preprocessor() -> ColumnTransformer:
         ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=10,
                                  sparse_output=False)),
     ])
+    keep = lambda cols: [c for c in cols if c not in drop]
     return ColumnTransformer([
-        ("num", numeric, NUMERIC),
-        ("cat", categorical, CATEGORICAL),
-        ("bin", "passthrough", BINARY),
+        ("num", numeric, keep(NUMERIC)),
+        ("cat", categorical, keep(CATEGORICAL)),
+        ("bin", "passthrough", keep(BINARY)),
     ])
 
 
